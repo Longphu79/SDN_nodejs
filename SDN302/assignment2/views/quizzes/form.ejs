@@ -1,0 +1,10 @@
+<h2><%= mode === 'edit' ? 'Edit Quiz' : 'New Quiz' %></h2>
+
+<form method="POST" action="<%= mode==='edit' ? '/quizzes/' + quiz._id + '?_method=PUT' : '/quizzes' %>">
+  <div class="mb-3">
+    <label class="form-label">Title</label>
+    <input name="title" class="form-control" value="<%= quiz ? quiz.title : '' %>" required />
+  </div>
+  <button class="btn btn-primary"><%= mode==='edit' ? 'Update' : 'Create' %></button>
+  <a href="/quizzes" class="btn btn-secondary ms-2">Cancel</a>
+</form>

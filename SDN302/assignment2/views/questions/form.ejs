@@ -1,0 +1,10 @@
+<h2><%= mode === 'edit' ? 'Edit Question' : 'New Question' %></h2>
+
+<form method="POST" action="<%= mode==='edit' ? '/questions/' + question._id + '?_method=PUT' : '/questions' %>">
+  <div class="mb-3">
+    <label class="form-label">Content</label>
+    <textarea name="content" class="form-control" required><%= question ? question.content : '' %></textarea>
+  </div>
+  <button class="btn btn-primary"><%= mode==='edit' ? 'Update' : 'Create' %></button>
+  <a href="/questions" class="btn btn-secondary ms-2">Cancel</a>
+</form>

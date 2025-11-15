@@ -1,0 +1,24 @@
+<h2>Quizzes</h2>
+<a class="btn btn-primary my-3" href="/quizzes/new">+ New Quiz</a>
+
+<table class="table table-bordered bg-white">
+  <thead><tr><th>#</th><th>Title</th><th>Actions</th></tr></thead>
+  <tbody>
+  <% if (quizzes && quizzes.length) { %>
+    <% quizzes.forEach((q, i) => { %>
+      <tr>
+        <td><%= i + 1 %></td>
+        <td><a href="/quizzes/<%= q._id %>"><%= q.title %></a></td>
+        <td>
+          <a class="btn btn-sm btn-warning" href="/quizzes/<%= q._id %>/edit">Edit</a>
+          <form class="d-inline" method="POST" action="/quizzes/<%= q._id %>?_method=DELETE">
+            <button class="btn btn-sm btn-danger" onclick="return confirm('Delete?')">Delete</button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+  <% } else { %>
+    <tr><td colspan="3" class="text-center text-muted">No quizzes</td></tr>
+  <% } %>
+  </tbody>
+</table>
